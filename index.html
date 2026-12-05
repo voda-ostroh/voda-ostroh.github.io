@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="description" content="Malá hra na mobil i počítač: otoč trubky a pusť vodu do města, než dojde čas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://voda-ostroh.github.io/">
+<meta property="og:title" content="Voda pro Ostroh! — hra zdarma">
+<meta property="og:description" content="Pan Brave, paní Claude a pan Kohoutský opravují potrubí. Otoč trubky a pusť vodu do města, než dojde čas.">
+<meta property="og:image" content="https://voda-ostroh.github.io/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="cs_CZ">
+<title>Voda pro Ostroh — Brave, Claude & Kohoutský</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0f2233;
+  background:linear-gradient(#8fd3f4 0%,#c9ecff 38%,#7a5a3c 38.2%,#4a3524 100%) fixed;
+  display:flex;justify-content:center;overflow-x:hidden}
+#app{width:100%;max-width:580px;padding:10px 12px 24px;min-height:100%}
+.screen{display:none}.screen.on{display:block}
+h1{font-size:clamp(30px,9vw,46px);margin:8px 0 0;text-align:center;line-height:1;color:#0b4a7a;
+  text-shadow:0 2px 0 #fff;letter-spacing:-1px}
+h1 span{color:#e11d48}
+.sub{text-align:center;font-weight:600;margin:6px 0 10px;color:#14425f}
+.card{background:#fff;border-radius:18px;padding:12px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.heroes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:8px 0 12px}
+.hero{text-align:center}
+.hero svg{width:100%;max-width:140px;height:auto}
+.hero b{display:block;font-size:15px}
+.hero small{display:block;font-size:11.5px;color:#48606f;line-height:1.3;margin-top:2px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:13px 18px;cursor:pointer;
+  background:#0ea5e9;color:#fff;box-shadow:0 5px 0 #0369a1;font-size:18px;transition:transform .06s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0369a1}
+.btn.big{display:block;width:100%;font-size:22px;padding:16px}
+.btn.red{background:#e11d48;box-shadow:0 5px 0 #9f1239}
+.btn.gray{background:#e2e8f0;color:#1e293b;box-shadow:0 5px 0 #94a3b8}
+.btn.sm{font-size:14px;padding:8px 12px;border-radius:10px;box-shadow:0 3px 0 #94a3b8}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.lv{background:#fff;border:0;border-radius:12px;padding:8px 2px;font:inherit;cursor:pointer;
+  box-shadow:0 4px 0 rgba(0,0,0,.2);text-align:center}
+.lv .e{font-size:24px;display:block}
+.lv .n{font-size:10.5px;font-weight:700;display:block;line-height:1.15;min-height:24px}
+.lv .s{font-size:12px;letter-spacing:1px;color:#f59e0b}
+.lv[disabled]{opacity:.45;cursor:not-allowed}
+.top{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:8px}
+.how{font-size:14px;line-height:1.4;margin:10px 0 0;color:#fff;text-align:center;font-weight:600;
+  text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.foot{font-size:11px;color:#e8d9c8;text-align:center;margin-top:14px;opacity:.85}
+/* game */
+.hud{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.hud .title{flex:1;font-weight:800;font-size:16px;color:#0b4a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat{background:#fff;border-radius:10px;padding:5px 9px;font-weight:800;font-size:14px;white-space:nowrap}
+.bar{height:16px;background:#fff;border-radius:10px;overflow:hidden;margin-bottom:8px;border:2px solid #fff;
+  box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#38bdf8,#0ea5e9);border-radius:8px}
+.bar.low i{background:linear-gradient(90deg,#fb7185,#e11d48)}
+.bar.ice i{background:repeating-linear-gradient(45deg,#e0f2fe 0 8px,#bae6fd 8px 16px)}
+#boardWrap{display:flex;justify-content:center;position:relative}
+canvas{border-radius:14px;box-shadow:0 0 0 4px #2b1d12,0 8px 0 rgba(0,0,0,.3);touch-action:manipulation;
+  background:#3b2a1c;cursor:pointer;display:block}
+.crew{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.ab{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:0;border-radius:14px;padding:6px 4px;
+  font:inherit;text-align:center;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.ab:active{transform:translateY(2px)}
+.ab svg{width:58px;height:72px;flex:none}
+.ab b{display:block;font-size:13.5px}
+.ab small{display:block;font-size:11.5px;color:#48606f;line-height:1.2}
+.ab[disabled]{filter:grayscale(1);opacity:.55;cursor:default}
+.say{background:#fff;border-radius:14px;padding:8px 12px;margin-top:10px;font-size:14px;font-weight:600;
+  min-height:38px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.say b{color:#e11d48}.say.he b{color:#0369a1}.say.vi b{color:#15803d}
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(8,20,32,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+#modal.on{display:flex}
+#modal .card{max-width:380px;width:100%;text-align:center;animation:pop .25s}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+#modal h2{margin:4px 0;font-size:26px;color:#0b4a7a}
+#modal p{margin:6px 0 12px;font-size:15px;line-height:1.4}
+.stars{font-size:40px;letter-spacing:4px;color:#f59e0b}
+.stars .off{color:#cbd5e1}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.mh{display:flex;justify-content:center;gap:4px}
+.mh svg{width:78px;height:96px}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- MENU -->
+<div class="screen on" id="menu">
+  <div class="top">
+    <button class="btn gray sm" id="langBtn">🇮🇹 Italiano</button>
+    <button class="btn gray sm" id="sndBtn">🔊</button>
+  </div>
+  <h1><span data-t="t1"></span><br><span style="color:#0b4a7a" data-t="t2"></span></h1>
+  <div class="sub" data-t="sub"></div>
+  <div class="card heroes">
+    <div class="hero"><div id="svgHe"></div><b data-t="heName"></b><small data-t="heDesc"></small></div>
+    <div class="hero"><div id="svgShe"></div><b data-t="sheName"></b><small data-t="sheDesc"></small></div>
+    <div class="hero"><div id="svgVi"></div><b data-t="viName"></b><small data-t="viDesc"></small></div>
+  </div>
+  <button class="btn big red" id="playBtn"></button>
+  <div class="levels" id="levels"></div>
+  <p class="how" data-t="how"></p>
+  <div class="foot" data-t="foot"></div>
+</div>
+
+<!-- GAME -->
+<div class="screen" id="game">
+  <div class="hud">
+    <button class="btn gray sm" id="backBtn">☰</button>
+    <div class="title" id="lvTitle"></div>
+    <div class="stat" id="moves">0</div>
+    <div class="stat" id="time">0</div>
+  </div>
+  <div class="bar" id="bar"><i id="barI"></i></div>
+  <div id="boardWrap"><canvas id="cv"></canvas></div>
+  <div class="crew">
+    <button class="ab" id="abHe"><span id="abHeSvg"></span><span><b data-t="abHe"></b><small data-t="abHeD"></small></span></button>
+    <button class="ab" id="abShe"><span id="abSheSvg"></span><span><b data-t="abShe"></b><small data-t="abSheD"></small></span></button>
+    <button class="ab" id="abVi"><span id="abViSvg"></span><span><b data-t="abVi"></b><small data-t="abViD"></small></span></button>
+  </div>
+  <div class="say" id="say"></div>
+</div>
+
+</div>
+<div id="modal"><div class="card" id="modalCard"></div></div>
+
+<script>
+"use strict";
+/* ---------- characters (SVG) ---------- */
+const DEFS=`<defs>
+<linearGradient id="gSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbdcc0"/><stop offset="1" stop-color="#eebb94"/></linearGradient>
+<linearGradient id="gNavy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3a5e"/><stop offset="1" stop-color="#16203a"/></linearGradient>
+<linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f4a"/><stop offset="1" stop-color="#1c1f26"/></linearGradient>
+<linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f43f5e"/><stop offset="1" stop-color="#be123c"/></linearGradient>
+<linearGradient id="gBlond" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#eab308"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cbd5e1"/><stop offset="1" stop-color="#64748b"/></linearGradient>
+</defs>`;
+const SUIT=(g)=>`<path d="M14 150c0-32 14-50 46-50s46 18 46 50z" fill="url(#${g})"/>
+<path d="M46 99l14 20 14-20-6-5H52z" fill="#fff"/>
+<path d="M46 99l14 20-10 6-10-22zM74 99L60 119l10 6 10-22z" fill="#000" opacity=".28"/>
+<path d="M56.5 110h7l3.5 30-7 9-7-9z" fill="#2563eb"/><path d="M56 104h8l1.500 7h-11z" fill="#1d4ed8"/>
+<circle cx="80" cy="126" r="3.2" fill="#facc15" stroke="#b91c1c" stroke-width="1.6"/>`;
+const SVG_HE=`<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">${DEFS}
+<circle cx="60" cy="64" r="56" fill="#dbeafe"/>
+${SUIT("gNavy")}
+<path d="M52 82h16v16q-8 8-16 0z" fill="#e9b48c"/>
+<ellipse cx="38.500" cy="60" rx="4.500" ry="7" fill="#eebb94"/><ellipse cx="81.500" cy="60" rx="4.500" ry="7" fill="#eebb94"/>
+<path d="M40 52c0-16 9-24 20-24s20 8 20 24c0 22-8 36-20 36S40 74 40 52z" fill="url(#gSkin)"/>
+<path d="M40 60c1 20 8 29 20 29s19-9 20-29c-2 7-5 11-9 12-3-3-19-3-22 0-4-1-7-5-9-12z" fill="#33231c"/>
+<path d="M52 70q8-5 16 0-8 3-16 0z" fill="#33231c"/>
+<path d="M54 75.500q6 4 12 0" fill="none" stroke="#f3b9a0" stroke-width="2.600" stroke-linecap="round"/>
+<path d="M39 54c-4-18 2-30 14-35 6-6 22-6 28 4 6 6 4 20 0 31-1-9-3-15-7-19-9 3-22 2-28-1-4 4-6 11-7 20z" fill="#17171c"/>
+<path d="M50 24c8-6 20-5 26 1-8-2-17-2-26-1z" fill="#3b3b46"/>
+<path d="M45 46l10-2M65 44l10 2" stroke="#17171c" stroke-width="2.800" stroke-linecap="round"/>
+<rect x="41.500" y="49.500" width="16" height="11.500" rx="3" fill="#fff" fill-opacity=".45" stroke="#0b0b0f" stroke-width="2.600"/>
+<rect x="62.500" y="49.500" width="16" height="11.500" rx="3" fill="#fff" fill-opacity=".45" stroke="#0b0b0f" stroke-width="2.600"/>
+<path d="M57.500 54h5M41.500 54l-4-1.500M78.500 54l4-1.500" stroke="#0b0b0f" stroke-width="2.600" stroke-linecap="round"/>
+<circle cx="50" cy="55.500" r="2.300" fill="#1f2937"/><circle cx="70.500" cy="55.500" r="2.300" fill="#1f2937"/>
+<path d="M44 51l5 0" stroke="#fff" stroke-width="1.500" stroke-linecap="round" opacity=".9"/>
+<path d="M60 58q-3 7 0 8" fill="none" stroke="#d99a72" stroke-width="2" stroke-linecap="round"/>
+<g transform="rotate(18 100 96)"><rect x="96.500" y="70" width="7" height="46" rx="3.500" fill="url(#gSteel)"/>
+<path d="M90 58a10 10 0 1 0 20 0h-5v9H95v-9z" fill="url(#gSteel)"/></g>
+<circle cx="99" cy="108" r="8" fill="#eebb94"/><path d="M92 106h14M92 110h14" stroke="#d99a72" stroke-width="1.200"/>
+</svg>`;
+const SVG_SHE=`<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">${DEFS}
+<circle cx="60" cy="64" r="56" fill="#ffe4e6"/>
+<path d="M78 34c24 0 32 26 22 52-2-16-9-25-22-28z" fill="url(#gBlond)"/>
+<path d="M84 40c10 6 13 20 10 32" fill="none" stroke="#ca8a04" stroke-width="1.500" opacity=".6"/>
+<path d="M14 150c0-32 14-50 46-50s46 18 46 50z" fill="url(#gRed)"/>
+<path d="M17 128q43-12 86 0v9q-43-12-86 0z" fill="#fff"/>
+<path d="M17 141q43-12 86 0v4q-43-12-86 0z" fill="#1e3a8a"/>
+<path d="M47 100l13 14 13-14" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+<path d="M57 111l3 9 3-9" stroke="#fff" stroke-width="1.500" fill="none"/>
+<path d="M52 82h16v16q-8 9-16 0z" fill="#e9b48c"/>
+<ellipse cx="37.500" cy="60" rx="4.500" ry="7" fill="#eebb94"/><ellipse cx="82.500" cy="60" rx="4.500" ry="7" fill="#eebb94"/>
+<circle cx="37.500" cy="68" r="2" fill="#38bdf8"/><circle cx="82.500" cy="68" r="2" fill="#38bdf8"/>
+<path d="M38 54c0-17 10-26 22-26s22 9 22 26c0 20-9 34-22 34S38 74 38 54z" fill="url(#gSkin)"/>
+<path d="M36 58c-5-24 6-40 24-40s30 14 24 40c-2-12-6-20-13-24-10 7-24 6-30 14-3 3-4 6-5 10z" fill="url(#gBlond)"/>
+<path d="M46 26c8-5 20-5 28 0" fill="none" stroke="#fff" stroke-width="2" opacity=".6" stroke-linecap="round"/>
+<path d="M37 41q23-13 46 0" fill="none" stroke="#0ea5e9" stroke-width="5.500" stroke-linecap="round"/>
+<path d="M44 51q6-4 11-1M65 50q5-3 11 1" fill="none" stroke="#a16207" stroke-width="2.200" stroke-linecap="round"/>
+<ellipse cx="50" cy="58" rx="4.200" ry="4.800" fill="#fff"/><ellipse cx="70" cy="58" rx="4.200" ry="4.800" fill="#fff"/>
+<circle cx="50.500" cy="58.500" r="2.800" fill="#2563eb"/><circle cx="70.500" cy="58.500" r="2.800" fill="#2563eb"/>
+<circle cx="51.300" cy="57.500" r="1" fill="#fff"/><circle cx="71.300" cy="57.500" r="1" fill="#fff"/>
+<path d="M45 55q5-4 10 0M65 55q5-4 10 0" fill="none" stroke="#3f2a14" stroke-width="1.800" stroke-linecap="round"/>
+<circle cx="44" cy="68" r="4.500" fill="#fda4af" opacity=".6"/><circle cx="76" cy="68" r="4.500" fill="#fda4af" opacity=".6"/>
+<path d="M60 60q-2 6 0 7" fill="none" stroke="#d99a72" stroke-width="1.800" stroke-linecap="round"/>
+<path d="M51 72q9 10 18 0z" fill="#fff" stroke="#be123c" stroke-width="2.200" stroke-linejoin="round"/>
+<path d="M22 62L13 136q-1 8 7 8h16" fill="none" stroke="#92400e" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 128l-1 8q-1 8 7 8h16" fill="none" stroke="#111" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="20" cy="106" r="8" fill="#eebb94"/>
+<ellipse cx="44" cy="144" rx="7" ry="3" fill="#111"/>
+</svg>`;
+const SVG_VI=`<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">${DEFS}
+<circle cx="60" cy="64" r="56" fill="#dcfce7"/>
+<path d="M8 150c0-34 16-51 52-51s52 17 52 51z" fill="url(#gDark)"/>
+<path d="M46 99l14 20 14-20-6-5H52z" fill="#fff"/>
+<path d="M46 99l14 20-10 6-10-22zM74 99L60 119l10 6 10-22z" fill="#000" opacity=".3"/>
+<path d="M56.500 110h7l3.500 30-7 9-7-9z" fill="#1d4ed8"/><path d="M56 104h8l1.500 7h-11z" fill="#1e40af"/>
+<circle cx="82" cy="127" r="3.200" fill="#facc15" stroke="#b91c1c" stroke-width="1.600"/>
+<path d="M50 82h20v16q-10 9-20 0z" fill="#e2a982"/>
+<ellipse cx="34.500" cy="60" rx="5" ry="8" fill="#e9b48c"/><ellipse cx="85.500" cy="60" rx="5" ry="8" fill="#e9b48c"/>
+<path d="M35 54c0-19 11-29 25-29s25 10 25 29c0 21-10 35-25 35S35 75 35 54z" fill="url(#gSkin)"/>
+<path d="M35 56c-3-14 2-25 10-30-5 7-7 16-7 26zM85 56c3-14-2-25-10-30 5 7 7 16 7 26z" fill="#9ca3af"/>
+<path d="M44 27c9-5 23-5 32 0-9-1.500-23-1.500-32 0z" fill="#b6bcc6"/>
+<path d="M52 23q8-3 16 0" fill="none" stroke="#fff" stroke-width="2" opacity=".7" stroke-linecap="round"/>
+<path d="M42 49q7-5 13-1M65 48q6-4 13 1" fill="none" stroke="#6b7280" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="49.500" cy="57" rx="3.800" ry="3.200" fill="#fff"/><ellipse cx="70.500" cy="57" rx="3.800" ry="3.200" fill="#fff"/>
+<circle cx="50" cy="57.300" r="2.300" fill="#4b3621"/><circle cx="71" cy="57.300" r="2.300" fill="#4b3621"/>
+<path d="M44 61q5 2 10 0M66 61q5 2 10 0" fill="none" stroke="#d99a72" stroke-width="1.200"/>
+<path d="M60 56q-5 10 0 12 3 0 4-2" fill="none" stroke="#d08e66" stroke-width="2.200" stroke-linecap="round"/>
+<path d="M45 70q-2 4 1 8M75 70q2 4-1 8" fill="none" stroke="#d99a72" stroke-width="1.500" stroke-linecap="round"/>
+<path d="M50 75q10 7 20 0" fill="none" stroke="#9a4a3a" stroke-width="2.800" stroke-linecap="round"/>
+<g transform="translate(22 112)"><circle r="15" fill="none" stroke="#dc2626" stroke-width="5.500"/>
+<path d="M-15 0h30M0-15v30M-10.500-10.500l21 21M-10.500 10.500l21-21" stroke="#dc2626" stroke-width="3"/>
+<circle r="5" fill="#fbbf24" stroke="#92400e" stroke-width="1.500"/></g>
+<circle cx="33" cy="124" r="7.500" fill="#e9b48c"/>
+</svg>`;
+
+/* ---------- texts ---------- */
+const T={
+cs:{t1:"Voda",t2:"pro Ostroh!",sub:"Starosta Brave, paní Claude a místostarosta Kohoutský zachraňují město",
+ heName:"Pan Brave",heDesc:"Starosta s brýlemi a hasákem. Vidí, kam která trubka patří.",
+ viName:"Pan Kohoutský",viDesc:"Místostarosta. Když otočí hlavním kohoutem, voda zase teče.",
+ sheName:"Paní Claude",sheDesc:"Blondýna z ledu a posilovny. Její šlapák zastaví i čas.",
+ play:"▶ HRÁT",cont:"▶ POKRAČOVAT",
+ how:"Klepni na trubku a otoč ji. Propoj vodárnu 💧 se všemi domy, než dojde čas!",
+ foot:"Parodie s úsměvem a s úctou k lidem, kteří pro město dělají maximum.",
+ abHe:"Brýle",abHeD:"opraví pár trubek",abShe:"Šlapák",abSheD:"zmrazí čas 12 s",abVi:"Kohout",abViD:"+20 s vody",
+ used:"použito",lvl:"Úroveň",moves:"tahů",
+ win:"Voda teče!",winP:"{p} má zase vodu. Zbylo {s} s, tahů: {m}.",
+ lose:"Město je na suchu!",loseP:"Čas vypršel a {p} je bez vody. Zkus to znovu!",
+ next:"Další ▶",again:"Znovu ↻",menu:"Menu",
+ end:"Uherský Ostroh má vodu!",endP:"Všechny čtvrti zachráněny. Nasbíráno {s} z {t} hvězd. Brave si leští brýle, Claude jde na led a Kohoutský zavírá kohout.",
+ names:["Náměstí","Zámek","Kvačice","Posilovna","Ostrožské Předměstí","Baťův kanál","Domácí led","Celé město"],
+ he:["Podle mých výpočtů to teče jinam.","Moment, upravím si brýle…","Tahle trubka pamatuje císaře pána.","Hasák mám, plán mám, jen ta voda nikde.","Tohle se na radnici neřeklo."],
+ she:["Makáme! Tohle je přesilovka!","Žádné střídání, točíme dál!","Po šichtě všichni do posilovny!","Trubka jako hokejka, jen ji natočit.","Ještě jedna třetina a je hotovo!"],
+ heAb:"Brýle nasazeny. Tyhle trubky už sedí!",sheAb:"Šlapák! Čas leží na ledě!",viAb:"Hlavní kohout naplno! Máme vodu navíc.",
+ vi:["Klid, kohout mám pod palcem.","To chce pevnou ruku a pořádný závit.","Za mých časů trubky držely.","Hlavně ať to neteče do sklepa.","Ještě otočku a je to."],
+ start:["Tak jo, kde to teče?","Rozcvička hotová, jdeme na to!"],
+ low:"Rychle, město žízní!",winS:"Gól! Teda… voda!",winH:"Přesně podle projektu.",winV:"Kohout drží, město pije!"},
+it:{t1:"Acqua",t2:"per Ostroh!",sub:"Il sindaco Brave, la signora Claude e il vicesindaco Kohoutský salvano la città",
+ heName:"Signor Brave",heDesc:"Sindaco con occhiali e chiave inglese. Vede dove va ogni tubo.",
+ viName:"Signor Kohoutský",viDesc:"Vicesindaco. Gira il rubinetto generale e l'acqua torna.",
+ sheName:"Signora Claude",sheDesc:"Bionda, hockey e palestra. Il suo tiro ferma perfino il tempo.",
+ play:"▶ GIOCA",cont:"▶ CONTINUA",
+ how:"Tocca un tubo per ruotarlo. Collega l'acquedotto 💧 a tutte le case prima che scada il tempo!",
+ foot:"Parodia col sorriso e con rispetto per chi si dà da fare per la città.",
+ abHe:"Occhiali",abHeD:"sistema alcuni tubi",abShe:"Tiro",abSheD:"congela il tempo 12 s",abVi:"Rubinetto",abViD:"+20 s d'acqua",
+ used:"usato",lvl:"Livello",moves:"mosse",
+ win:"L'acqua scorre!",winP:"{p} ha di nuovo l'acqua. Restano {s} s, mosse: {m}.",
+ lose:"Città a secco!",loseP:"Tempo scaduto e {p} è senz'acqua. Riprova!",
+ next:"Avanti ▶",again:"Riprova ↻",menu:"Menu",
+ end:"Uherský Ostroh ha l'acqua!",endP:"Tutti i quartieri salvati. Raccolte {s} stelle su {t}. Brave si pulisce gli occhiali, Claude torna sul ghiaccio e Kohoutský chiude il rubinetto.",
+ names:["La piazza","Il castello","Kvačice","La palestra","Ostrožské Předměstí","Il canale Baťa","Il ghiaccio di casa","Tutta la città"],
+ he:["Secondo i miei calcoli scorre dall'altra parte.","Un attimo, sistemo gli occhiali…","Questo tubo ricorda l'imperatore.","Ho la chiave, ho il piano, manca l'acqua.","In municipio questo non l'avevano detto."],
+ she:["Forza! Siamo in superiorità numerica!","Niente cambi, si continua a girare!","Dopo il turno tutti in palestra!","Un tubo è come una mazza: basta girarlo.","Ancora un tempo ed è fatta!"],
+ heAb:"Occhiali su. Questi tubi sono a posto!",sheAb:"Tiro! Il tempo è finito sul ghiaccio!",viAb:"Rubinetto generale al massimo! Acqua in più.",
+ vi:["Calma, il rubinetto lo tengo io.","Ci vuole mano ferma e un buon filetto.","Ai miei tempi i tubi tenevano.","Basta che non finisca in cantina.","Ancora un giro ed è fatta."],
+ start:["Allora, dove perde?","Riscaldamento fatto, si parte!"],
+ low:"Presto, la città ha sete!",winS:"Gol! Cioè… acqua!",winH:"Esattamente come da progetto.",winV:"Il rubinetto tiene, la città beve!"}};
+const LEVELS=[
+ {c:4,r:4,t:60,e:"⛲"},{c:5,r:5,t:85,e:"🏰"},{c:5,r:6,t:105,e:"🏡"},{c:6,r:6,t:125,e:"🏋️"},
+ {c:6,r:7,t:150,e:"🏘️"},{c:7,r:7,t:175,e:"⛵"},{c:7,r:8,t:205,e:"🏒"},{c:8,r:8,t:240,e:"🌆"}];
+
+/* ---------- storage / state ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get("ostroh_lang",null)||((navigator.language||"cs").slice(0,2)==="it"?"it":"cs");
+let stars=store.get("ostroh_stars",[]);
+let sound=store.get("ostroh_snd",true);
+const $=id=>document.getElementById(id);
+const L=()=>T[lang];
+const rnd=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rnd(a.length)];
+const WHO=["he","she","vi"];
+let UQ=0;const U=svg=>{const k="u"+(++UQ);return svg.replace(/(id="|url\(#)g/g,"$1"+k+"g")};
+
+/* ---------- audio ---------- */
+let AC=null;
+function beep(f,d,type,vol){if(!sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+ const o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=f;
+ g.gain.setValueAtTime(vol||.08,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);
+ o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function jingle(a){a.forEach((f,i)=>setTimeout(()=>beep(f,.18,"triangle",.1),i*110))}
+
+/* ---------- UI text ---------- */
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=L()[e.dataset.t]);
+ $("langBtn").textContent=lang==="cs"?"🇮🇹 Italiano":"🇨🇿 Česky";
+ $("sndBtn").textContent=sound?"🔊":"🔇";
+ const done=stars.filter(Boolean).length;
+ $("playBtn").textContent=done>0&&done<LEVELS.length?L().cont:L().play;
+ const box=$("levels");box.innerHTML="";
+ LEVELS.forEach((lv,i)=>{const b=document.createElement("button");b.className="lv";
+  const open=i===0||stars[i-1]>0;b.disabled=!open;const s=stars[i]||0;
+  b.innerHTML=`<span class="e">${open?lv.e:"🔒"}</span><span class="n">${L().names[i]}</span><span class="s">${"★".repeat(s)}${"☆".repeat(3-s)}</span>`;
+  b.onclick=()=>startLevel(i);box.appendChild(b)});
+}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id))}
+
+/* ---------- board ---------- */
+const DX=[0,1,0,-1],DY=[-1,0,1,0];
+const rot=m=>((m<<1)&15)|(m>>3);
+const bits=m=>(m&1)+((m>>1)&1)+((m>>2)&1)+((m>>3)&1);
+let G=null; // game state
+function generate(c,r){
+ const N=c*r,m=new Array(N).fill(0),inT=new Array(N).fill(false),src=Math.floor(r/2)*c+Math.floor(c/2);
+ const fr=[];const nb=(i,d)=>{const x=i%c+DX[d],y=Math.floor(i/c)+DY[d];return x<0||y<0||x>=c||y>=r?-1:y*c+x};
+ const addFr=i=>{for(let d=0;d<4;d++){const n=nb(i,d);if(n>=0&&!inT[n]&&!fr.includes(n))fr.push(n)}};
+ inT[src]=true;addFr(src);
+ while(fr.length){const f=fr.splice(rnd(fr.length),1)[0];
+  let cand=[],any=[];for(let d=0;d<4;d++){const n=nb(f,d);if(n>=0&&inT[n]){any.push(d);if(bits(m[n])<3)cand.push(d)}}
+  if(!cand.length)cand=any;const d=pick(cand),n=nb(f,d);
+  m[f]|=1<<d;m[n]|=1<<((d+2)%4);inT[f]=true;addFr(f)}
+ return {m,src};
+}
+function startLevel(i){
+ const lv=LEVELS[i],g=generate(lv.c,lv.r);
+ const tiles=g.m.map(s=>{let m=s,k=rnd(4);for(let j=0;j<k;j++)m=rot(m);return{m,sol:s,lock:false,ang:0,wet:0,con:false}});
+ let special=-1;tiles.forEach((t,j)=>{if(j!==g.src&&bits(t.sol)===1&&(special<0||Math.random()<.3))special=j});
+ G={i,c:lv.c,r:lv.r,src:g.src,tiles,special,time:lv.t,max:lv.t,moves:0,state:"play",freeze:0,heUsed:false,sheUsed:false,viUsed:false,
+    drops:[],puck:null,lowSaid:false,cell:60};
+ // make sure not solved at start
+ compute();if(G.tiles.every(t=>t.con)){const t=G.tiles.find((t,j)=>j!==G.src&&bits(t.m)<4&&rot(t.m)!==t.m);if(t)t.m=rot(t.m);compute()}
+ $("lvTitle").textContent=`${lv.e} ${i+1}. ${L().names[i]}`;
+ $("abHe").disabled=false;$("abShe").disabled=false;$("abVi").disabled=false;
+ show("game");resize();hud();say(pick(WHO),L().start[rnd(2)]);
+ beep(440,.1,"triangle");
+}
+function compute(){
+ const {c,r,tiles,src}=G;tiles.forEach(t=>t.con=false);const q=[src];tiles[src].con=true;
+ while(q.length){const i=q.pop(),x=i%c,y=Math.floor(i/c);
+  for(let d=0;d<4;d++){if(!(tiles[i].m&(1<<d)))continue;const nx=x+DX[d],ny=y+DY[d];
+   if(nx<0||ny<0||nx>=c||ny>=r)continue;const n=ny*c+nx;
+   if(!tiles[n].con&&(tiles[n].m&(1<<((d+2)%4)))){tiles[n].con=true;q.push(n)}}}
+}
+function matched(i,d){const {c,r,tiles}=G,x=i%c+DX[d],y=Math.floor(i/c)+DY[d];
+ if(x<0||y<0||x>=c||y>=r)return false;return !!(tiles[y*c+x].m&(1<<((d+2)%4)))}
+function tap(i){
+ if(!G||G.state!=="play")return;const t=G.tiles[i];
+ if(t.lock){beep(140,.08,"square",.05);return}
+ t.m=rot(t.m);t.ang=-Math.PI/2;G.moves++;beep(520+rnd(120),.06,"square",.04);
+ if(G.moves%9===0)say(pick(WHO));
+ compute();hud();checkWin();
+}
+function checkWin(){
+ if(!G.tiles.every(t=>t.con))return;G.state="won";jingle([523,659,784,1047]);
+ const left=Math.ceil(G.time),ratio=G.time/G.max,s=ratio>.5?3:ratio>.25?2:1;
+ if((stars[G.i]||0)<s){stars[G.i]=s;store.set("ostroh_stars",stars)}
+ say(pick(WHO),null,true);
+ const gi=G.i,mv=G.moves;
+ setTimeout(()=>{if(!G||G.i!==gi||G.state!=="won")return;
+  const last=gi===LEVELS.length-1,tot=stars.reduce((a,b)=>a+(b||0),0);
+  modal(`<div class="mh">${U(SVG_HE)}${U(SVG_SHE)}${U(SVG_VI)}</div>
+   <div class="stars">${"★".repeat(s)}<span class="off">${"★".repeat(3-s)}</span></div>
+   <h2>${last?L().end:L().win}</h2>
+   <p>${last?L().endP.replace("{s}",tot).replace("{t}",LEVELS.length*3):L().winP.replace("{p}",L().names[gi]).replace("{s}",left).replace("{m}",mv)}</p>
+   <div class="row">${last?"":`<button class="btn" data-a="next">${L().next}</button>`}
+   <button class="btn gray" data-a="again">${L().again}</button><button class="btn gray" data-a="menu">${L().menu}</button></div>`)},1300);
+}
+function lose(){G.state="lost";jingle([330,262,196]);
+ modal(`<div style="font-size:54px">🏜️</div><h2>${L().lose}</h2><p>${L().loseP.replace("{p}",L().names[G.i])}</p>
+  <div class="row"><button class="btn red" data-a="again">${L().again}</button><button class="btn gray" data-a="menu">${L().menu}</button></div>`)}
+function modal(html){$("modalCard").innerHTML=html;$("modal").classList.add("on")}
+$("modal").addEventListener("click",e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+ $("modal").classList.remove("on");
+ if(a==="next")startLevel(G.i+1);else if(a==="again")startLevel(G.i);else toMenu()});
+function toMenu(){G=null;applyLang();show("menu")}
+function say(who,text,win){const el=$("say"),l=L();
+ if(win)text=who==="she"?l.winS:who==="vi"?l.winV:l.winH;if(!text)text=pick(l[who]);
+ el.className="say "+who;el.innerHTML=`<b>${l[who+"Name"]}:</b> `;el.appendChild(document.createTextNode(text))}
+function hud(){if(!G)return;$("moves").textContent="↻ "+G.moves;$("time").textContent=(G.freeze>0?"❄️ ":"⏱ ")+Math.ceil(G.time);
+ const b=$("bar");$("barI").style.width=Math.max(0,G.time/G.max*100)+"%";
+ b.classList.toggle("low",G.time/G.max<.25&&G.freeze<=0);b.classList.toggle("ice",G.freeze>0)}
+
+/* abilities */
+$("abHe").onclick=()=>{if(!G||G.state!=="play"||G.heUsed)return;G.heUsed=true;$("abHe").disabled=true;
+ const wrong=[];G.tiles.forEach((t,i)=>{if(!t.lock&&t.m!==t.sol)wrong.push(i)});
+ const n=Math.max(2,Math.ceil(G.tiles.length/8));
+ for(let k=0;k<n&&wrong.length;k++){const t=G.tiles[wrong.splice(rnd(wrong.length),1)[0]];t.m=t.sol;t.lock=true;t.ang=-Math.PI/2;t.flash=1}
+ jingle([660,880,990]);say("he",L().heAb);compute();hud();checkWin()};
+$("abShe").onclick=()=>{if(!G||G.state!=="play"||G.sheUsed)return;G.sheUsed=true;$("abShe").disabled=true;
+ G.freeze=12;G.puck={x:-.1,y:.2+Math.random()*.6,t:0};beep(180,.25,"sawtooth",.1);setTimeout(()=>beep(900,.3,"triangle",.1),200);
+ say("she",L().sheAb);hud()};
+
+$("abVi").onclick=()=>{if(!G||G.state!=="play"||G.viUsed)return;G.viUsed=true;$("abVi").disabled=true;
+ G.time=Math.min(G.max,G.time+20);jingle([392,523,659]);say("vi",L().viAb);hud()};
+
+/* ---------- canvas ---------- */
+const cv=$("cv"),ctx=cv.getContext("2d");
+function resize(){if(!G)return;const w=Math.min($("app").clientWidth-24,556),h=window.innerHeight-290;
+ let cell=Math.floor(Math.min(w/G.c,h/G.r));cell=Math.max(34,Math.min(84,cell));if(cell*G.c>w)cell=Math.floor(w/G.c);
+ G.cell=cell;const dpr=Math.min(window.devicePixelRatio||1,2);
+ cv.style.width=cell*G.c+"px";cv.style.height=cell*G.r+"px";cv.width=cell*G.c*dpr;cv.height=cell*G.r*dpr;
+ ctx.setTransform(dpr,0,0,dpr,0,0)}
+window.addEventListener("resize",resize);
+cv.addEventListener("pointerdown",e=>{if(!G)return;e.preventDefault();const b=cv.getBoundingClientRect();
+ const x=Math.floor((e.clientX-b.left)/b.width*G.c),y=Math.floor((e.clientY-b.top)/b.height*G.r);
+ if(x>=0&&y>=0&&x<G.c&&y<G.r)tap(y*G.c+x)});
+
+function drawPipe(m,s,col,w){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap="round";ctx.lineJoin="round";
+ for(let d=0;d<4;d++)if(m&(1<<d)){ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(DX[d]*s/2,DY[d]*s/2);ctx.stroke()}}
+function draw(dt){
+ const {c,r,tiles,cell:s,src}=G;ctx.clearRect(0,0,c*s,r*s);
+ // wet propagation
+ tiles.forEach((t,i)=>{if(t.con){let can=i===src;if(!can)for(let d=0;d<4;d++){if(t.m&(1<<d)&&matched(i,d)){
+    const n=(Math.floor(i/c)+DY[d])*c+i%c+DX[d];if(tiles[n].wet>.5){can=true;break}}}
+   if(can)t.wet=Math.min(1,t.wet+dt*9)}else t.wet=Math.max(0,t.wet-dt*5);
+  if(t.ang<0)t.ang=Math.min(0,t.ang+dt*14);if(t.flash)t.flash=Math.max(0,t.flash-dt*1.2)});
+ const now=performance.now()/1000;
+ tiles.forEach((t,i)=>{const x=i%c,y=Math.floor(i/c),cx=x*s+s/2,cy=y*s+s/2;
+  ctx.fillStyle=(x+y)%2?"#5d4631":"#664d36";ctx.fillRect(x*s,y*s,s,s);
+  // pebbles
+  ctx.fillStyle="rgba(0,0,0,.12)";ctx.beginPath();ctx.arc(x*s+s*.2,y*s+s*.22,s*.04,0,7);ctx.arc(x*s+s*.8,y*s+s*.75,s*.05,0,7);ctx.fill();
+  if(t.flash){ctx.fillStyle=`rgba(250,204,21,${t.flash*.6})`;ctx.fillRect(x*s,y*s,s,s)}
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(t.ang);
+  drawPipe(t.m,s,"#20262d",s*.36);drawPipe(t.m,s,t.lock?"#d4a017":"#a3aeba",s*.27);
+  drawPipe(t.m,s,"#3a4651",s*.15);
+  if(t.wet>0){ctx.globalAlpha=t.wet;drawPipe(t.m,s,"#38bdf8",s*.15);
+   ctx.setLineDash([s*.08,s*.22]);ctx.lineDashOffset=-now*s*.6;drawPipe(t.m,s,"#e0f2fe",s*.05);ctx.setLineDash([]);ctx.globalAlpha=1}
+  ctx.restore();
+  const n=bits(t.m);
+  if(i===src){ctx.fillStyle="#0c4a6e";ctx.beginPath();ctx.arc(cx,cy,s*.33,0,7);ctx.fill();
+   ctx.fillStyle="#38bdf8";ctx.beginPath();ctx.arc(cx,cy,s*.27+Math.sin(now*4)*s*.015,0,7);ctx.fill();
+   ctx.font=`${s*.34}px serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("💧",cx,cy+s*.02)}
+  else if(n===1){ctx.fillStyle=t.wet>.5?"#bae6fd":"#d6c7b5";ctx.strokeStyle="#20262d";ctx.lineWidth=s*.04;
+   ctx.beginPath();ctx.arc(cx,cy,s*.31,0,7);ctx.fill();ctx.stroke();
+   ctx.globalAlpha=t.wet>.5?1:.55;ctx.font=`${s*.38}px serif`;ctx.textAlign="center";ctx.textBaseline="middle";
+   ctx.fillText(i===G.special?LEVELS[G.i].e:"🏠",cx,cy+s*.03);ctx.globalAlpha=1;
+   if(t.wet>.5){ctx.font=`${s*.2}px serif`;ctx.fillText("💧",cx+s*.27,cy-s*.27+Math.sin(now*5+i)*s*.03)}}
+  else if(t.lock){ctx.fillStyle="#fde68a";ctx.beginPath();ctx.arc(cx,cy,s*.07,0,7);ctx.fill()}
+  // leaks
+  if(t.wet>.8&&G.state==="play"&&G.drops.length<140)for(let d=0;d<4;d++)if(t.m&(1<<d)&&!matched(i,d)&&Math.random()<dt*7)
+   G.drops.push({x:cx+DX[d]*s*.48,y:cy+DY[d]*s*.48,vx:DX[d]*s*1.2+(Math.random()-.5)*s,vy:DY[d]*s*1.2-s*.6,l:.6});
+ });
+ // drops
+ ctx.fillStyle="#7dd3fc";G.drops=G.drops.filter(p=>{p.l-=dt;p.vy+=s*5*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+  if(p.l<=0)return false;ctx.globalAlpha=Math.min(1,p.l*2);ctx.beginPath();ctx.arc(p.x,p.y,s*.045,0,7);ctx.fill();return true});
+ ctx.globalAlpha=1;
+ // ice
+ if(G.freeze>0){ctx.fillStyle=`rgba(186,230,253,${.14+.05*Math.sin(now*3)})`;ctx.fillRect(0,0,c*s,r*s);
+  ctx.strokeStyle="rgba(255,255,255,.7)";ctx.lineWidth=5;ctx.strokeRect(2.5,2.5,c*s-5,r*s-5)}
+ if(G.puck){const p=G.puck;p.t+=dt;p.x+=dt*2.2;const px=p.x*c*s,py=p.y*r*s+Math.sin(p.t*9)*s*.15;
+  ctx.strokeStyle="rgba(255,255,255,.7)";ctx.lineWidth=s*.08;ctx.beginPath();ctx.moveTo(px-s*1.6,py);ctx.lineTo(px,py);ctx.stroke();
+  ctx.fillStyle="#0b0b0f";ctx.beginPath();ctx.ellipse(px,py,s*.22,s*.12,0,0,7);ctx.fill();if(p.x>1.3)G.puck=null}
+}
+let lastT=0;
+function loop(ts){const dt=Math.min(.05,(ts-lastT)/1000||0);lastT=ts;
+ if(G){if(G.state==="play"){if(G.freeze>0)G.freeze-=dt;else G.time-=dt;
+   if(!G.lowSaid&&G.time/G.max<.25){G.lowSaid=true;say("she",L().low);beep(300,.2,"square",.06)}
+   if(G.time<=0){G.time=0;hud();lose()}else hud()}
+  draw(dt)}
+ requestAnimationFrame(loop)}
+
+/* ---------- wiring ---------- */
+$("svgHe").innerHTML=U(SVG_HE);$("svgShe").innerHTML=U(SVG_SHE);$("abHeSvg").innerHTML=U(SVG_HE);$("abSheSvg").innerHTML=U(SVG_SHE);$("svgVi").innerHTML=U(SVG_VI);$("abViSvg").innerHTML=U(SVG_VI);
+$("langBtn").onclick=()=>{lang=lang==="cs"?"it":"cs";store.set("ostroh_lang",lang);applyLang()};
+$("sndBtn").onclick=()=>{sound=!sound;store.set("ostroh_snd",sound);applyLang();beep(660,.1)};
+$("playBtn").onclick=()=>{let i=0;while(i<LEVELS.length-1&&stars[i]>0)i++;startLevel(i)};
+$("backBtn").onclick=toMenu;
+applyLang();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
