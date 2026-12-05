@@ -7,11 +7,11 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://voda-ostroh.github.io/">
 <meta property="og:title" content="Voda pro Ostroh! — hra zdarma">
-<meta property="og:description" content="Pan Brave, paní Claude a pan Kohoutský opravují potrubí. Otoč trubky a pusť vodu do města, než dojde čas.">
+<meta property="og:description" content="Pan Brave, pan Bertl a pan Kohoutský opravují potrubí. Otoč trubky a pusť vodu do města, než dojde čas.">
 <meta property="og:image" content="https://voda-ostroh.github.io/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="cs_CZ">
-<title>Voda pro Ostroh — Brave, Claude & Kohoutský</title>
+<title>Voda pro Ostroh — Brave, Bertl & Kohoutský</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
@@ -70,7 +70,7 @@ canvas{border-radius:14px;box-shadow:0 0 0 4px #2b1d12,0 8px 0 rgba(0,0,0,.3);to
 .ab[disabled]{filter:grayscale(1);opacity:.55;cursor:default}
 .say{background:#fff;border-radius:14px;padding:8px 12px;margin-top:10px;font-size:14px;font-weight:600;
   min-height:38px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
-.say b{color:#e11d48}.say.he b{color:#0369a1}.say.vi b{color:#15803d}
+.say b{color:#b45309}.say.he b{color:#0369a1}.say.vi b{color:#15803d}
 /* modal */
 #modal{position:fixed;inset:0;background:rgba(8,20,32,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
 #modal.on{display:flex}
@@ -167,33 +167,36 @@ ${SUIT("gNavy")}
 <circle cx="99" cy="108" r="8" fill="#eebb94"/><path d="M92 106h14M92 110h14" stroke="#d99a72" stroke-width="1.200"/>
 </svg>`;
 const SVG_SHE=`<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">${DEFS}
-<circle cx="60" cy="64" r="56" fill="#ffe4e6"/>
-<path d="M78 34c24 0 32 26 22 52-2-16-9-25-22-28z" fill="url(#gBlond)"/>
-<path d="M84 40c10 6 13 20 10 32" fill="none" stroke="#ca8a04" stroke-width="1.500" opacity=".6"/>
-<path d="M14 150c0-32 14-50 46-50s46 18 46 50z" fill="url(#gRed)"/>
-<path d="M17 128q43-12 86 0v9q-43-12-86 0z" fill="#fff"/>
-<path d="M17 141q43-12 86 0v4q-43-12-86 0z" fill="#1e3a8a"/>
-<path d="M47 100l13 14 13-14" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
-<path d="M57 111l3 9 3-9" stroke="#fff" stroke-width="1.500" fill="none"/>
-<path d="M52 82h16v16q-8 9-16 0z" fill="#e9b48c"/>
-<ellipse cx="37.500" cy="60" rx="4.500" ry="7" fill="#eebb94"/><ellipse cx="82.500" cy="60" rx="4.500" ry="7" fill="#eebb94"/>
-<circle cx="37.500" cy="68" r="2" fill="#38bdf8"/><circle cx="82.500" cy="68" r="2" fill="#38bdf8"/>
-<path d="M38 54c0-17 10-26 22-26s22 9 22 26c0 20-9 34-22 34S38 74 38 54z" fill="url(#gSkin)"/>
-<path d="M36 58c-5-24 6-40 24-40s30 14 24 40c-2-12-6-20-13-24-10 7-24 6-30 14-3 3-4 6-5 10z" fill="url(#gBlond)"/>
-<path d="M46 26c8-5 20-5 28 0" fill="none" stroke="#fff" stroke-width="2" opacity=".6" stroke-linecap="round"/>
-<path d="M37 41q23-13 46 0" fill="none" stroke="#0ea5e9" stroke-width="5.500" stroke-linecap="round"/>
-<path d="M44 51q6-4 11-1M65 50q5-3 11 1" fill="none" stroke="#a16207" stroke-width="2.200" stroke-linecap="round"/>
-<ellipse cx="50" cy="58" rx="4.200" ry="4.800" fill="#fff"/><ellipse cx="70" cy="58" rx="4.200" ry="4.800" fill="#fff"/>
-<circle cx="50.500" cy="58.500" r="2.800" fill="#2563eb"/><circle cx="70.500" cy="58.500" r="2.800" fill="#2563eb"/>
-<circle cx="51.300" cy="57.500" r="1" fill="#fff"/><circle cx="71.300" cy="57.500" r="1" fill="#fff"/>
-<path d="M45 55q5-4 10 0M65 55q5-4 10 0" fill="none" stroke="#3f2a14" stroke-width="1.800" stroke-linecap="round"/>
-<circle cx="44" cy="68" r="4.500" fill="#fda4af" opacity=".6"/><circle cx="76" cy="68" r="4.500" fill="#fda4af" opacity=".6"/>
-<path d="M60 60q-2 6 0 7" fill="none" stroke="#d99a72" stroke-width="1.800" stroke-linecap="round"/>
-<path d="M51 72q9 10 18 0z" fill="#fff" stroke="#be123c" stroke-width="2.200" stroke-linejoin="round"/>
-<path d="M22 62L13 136q-1 8 7 8h16" fill="none" stroke="#92400e" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M14 128l-1 8q-1 8 7 8h16" fill="none" stroke="#111" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="20" cy="106" r="8" fill="#eebb94"/>
-<ellipse cx="44" cy="144" rx="7" ry="3" fill="#111"/>
+<circle cx="60" cy="64" r="56" fill="#fef3c7"/>
+<path d="M12 150c0-33 15-50 48-50s48 17 48 50z" fill="url(#gNavy)"/>
+<path d="M24 120v30M36 108v42M84 108v42M96 120v30M14 134h32M74 134h32" stroke="#4f6fb5" stroke-width="1" opacity=".45"/>
+<path d="M44 100l16 28 16-28-7-6H51z" fill="#fff"/>
+<path d="M53 95l7 15 7-15z" fill="#e2a982"/>
+<path d="M44 100l16 28M76 100L60 128" stroke="#1e3a8a" stroke-width="1.800" fill="none"/>
+<circle cx="60" cy="134" r="1.400" fill="#1e3a8a"/><circle cx="60" cy="143" r="1.400" fill="#1e3a8a"/>
+<path d="M44 100l11 32-11 6-9-30zM76 100L65 132l11 6 9-30z" fill="#000" opacity=".26"/>
+<path d="M51 82h18v15q-9 9-18 0z" fill="#e2a982"/>
+<ellipse cx="36" cy="60" rx="4.500" ry="7.500" fill="#e9b48c"/><ellipse cx="84" cy="60" rx="4.500" ry="7.500" fill="#e9b48c"/>
+<path d="M37 54c0-18 10-28 23-28s23 10 23 28c0 21-9 35-23 35S37 75 37 54z" fill="url(#gSkin)"/>
+<path d="M37 60c1 20 9 30 23 30s22-10 23-30c-2 8-6 12-10 13-4-3-22-3-26 0-4-1-8-5-10-13z" fill="#3b302b" opacity=".5"/>
+<path d="M49 71q11-6 22 0-11 2.500-22 0z" fill="#3b302b" opacity=".7"/>
+<path d="M53 76.500q7 3 14 0" fill="none" stroke="#b9705e" stroke-width="2.400" stroke-linecap="round"/>
+<path d="M36 54c-3-16 3-27 12-31 3-5 8-7 13-6l3-3 1 4c6 0 10 3 12 7 7 5 10 14 7 29-2-10-5-16-8-19-4-3-8-1-13-3-7 2-14 0-19 3-4 3-6 9-8 19z" fill="#2a2522"/><path d="M50 22q10-5 20 0" fill="none" stroke="#4a423d" stroke-width="2" stroke-linecap="round"/>
+<path d="M36 54c-2-9 0-18 5-24-1 8-2 16-5 24zM84 54c2-9 0-18-5-24 1 8 2 16 5 24z" fill="#8b8f96"/>
+<path d="M43 50q7-4 13-1M64 49q6-3 13 1" fill="none" stroke="#2a2522" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="49.500" cy="57" rx="4" ry="3.300" fill="#fff"/><ellipse cx="70.500" cy="57" rx="4" ry="3.300" fill="#fff"/>
+<circle cx="50" cy="57.300" r="2.500" fill="#5b3413"/><circle cx="71" cy="57.300" r="2.500" fill="#5b3413"/>
+<circle cx="50.800" cy="56.400" r=".9" fill="#fff"/><circle cx="71.800" cy="56.400" r=".9" fill="#fff"/>
+<path d="M60 57q-5 9 0 11 3 0 4-2" fill="none" stroke="#d08e66" stroke-width="2.200" stroke-linecap="round"/>
+<g transform="translate(24 112)">
+<path d="M10-8q13 2 8 16" fill="none" stroke="#c98f45" stroke-width="3.500" stroke-linecap="round"/>
+<rect x="-3.500" y="-42" width="7" height="8" rx="1.500" fill="#b45309"/>
+<path d="M-15 6c0-17 7-25 11-29v-12h8v12c4 4 11 12 11 29z" fill="#16a34a"/>
+<path d="M-9-4c1-8 4-13 6-16" fill="none" stroke="#bbf7d0" stroke-width="2.500" stroke-linecap="round" opacity=".8"/>
+<path d="M-17 2h34v20q0 9-9 9h-16q-9 0-9-9z" fill="#dfb06a" stroke="#92400e" stroke-width="1.500"/>
+<path d="M-17 10h34M-17 18h34M-17 26h34M-9 2v29M0 2v29M9 2v29" stroke="#92400e" stroke-width="1" opacity=".65"/>
+</g>
+<circle cx="43" cy="128" r="7.500" fill="#e9b48c"/>
 </svg>`;
 const SVG_VI=`<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">${DEFS}
 <circle cx="60" cy="64" r="56" fill="#dcfce7"/>
@@ -223,46 +226,46 @@ const SVG_VI=`<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">${DE
 
 /* ---------- texts ---------- */
 const T={
-cs:{t1:"Voda",t2:"pro Ostroh!",sub:"Starosta Brave, paní Claude a místostarosta Kohoutský zachraňují město",
+cs:{t1:"Voda",t2:"pro Ostroh!",sub:"Starosta Brave, místostarosta Kohoutský a radní Bertl zachraňují město",
  heName:"Pan Brave",heDesc:"Starosta s brýlemi a hasákem. Vidí, kam která trubka patří.",
  viName:"Pan Kohoutský",viDesc:"Místostarosta. Když otočí hlavním kohoutem, voda zase teče.",
- sheName:"Paní Claude",sheDesc:"Blondýna z ledu a posilovny. Její šlapák zastaví i čas.",
+ sheName:"Pan Bertl",sheDesc:"Radní a mistr demižonů, které sám oplétá. Zásobu vody má vždy po ruce.",
  play:"▶ HRÁT",cont:"▶ POKRAČOVAT",
  how:"Klepni na trubku a otoč ji. Propoj vodárnu 💧 se všemi domy, než dojde čas!",
  foot:"Parodie s úsměvem a s úctou k lidem, kteří pro město dělají maximum.",
- abHe:"Brýle",abHeD:"opraví pár trubek",abShe:"Šlapák",abSheD:"zmrazí čas 12 s",abVi:"Kohout",abViD:"+20 s vody",
+ abHe:"Brýle",abHeD:"opraví pár trubek",abShe:"Demižon",abSheD:"zastaví čas 12 s",abVi:"Kohout",abViD:"+20 s vody",
  used:"použito",lvl:"Úroveň",moves:"tahů",
  win:"Voda teče!",winP:"{p} má zase vodu. Zbylo {s} s, tahů: {m}.",
  lose:"Město je na suchu!",loseP:"Čas vypršel a {p} je bez vody. Zkus to znovu!",
  next:"Další ▶",again:"Znovu ↻",menu:"Menu",
- end:"Uherský Ostroh má vodu!",endP:"Všechny čtvrti zachráněny. Nasbíráno {s} z {t} hvězd. Brave si leští brýle, Claude jde na led a Kohoutský zavírá kohout.",
- names:["Náměstí","Zámek","Kvačice","Posilovna","Ostrožské Předměstí","Baťův kanál","Domácí led","Celé město"],
- he:["Podle mých výpočtů to teče jinam.","Moment, upravím si brýle…","Tahle trubka pamatuje císaře pána.","Hasák mám, plán mám, jen ta voda nikde.","Tohle se na radnici neřeklo."],
- she:["Makáme! Tohle je přesilovka!","Žádné střídání, točíme dál!","Po šichtě všichni do posilovny!","Trubka jako hokejka, jen ji natočit.","Ještě jedna třetina a je hotovo!"],
- heAb:"Brýle nasazeny. Tyhle trubky už sedí!",sheAb:"Šlapák! Čas leží na ledě!",viAb:"Hlavní kohout naplno! Máme vodu navíc.",
- vi:["Klid, kohout mám pod palcem.","To chce pevnou ruku a pořádný závit.","Za mých časů trubky držely.","Hlavně ať to neteče do sklepa.","Ještě otočku a je to."],
- start:["Tak jo, kde to teče?","Rozcvička hotová, jdeme na to!"],
- low:"Rychle, město žízní!",winS:"Gól! Teda… voda!",winH:"Přesně podle projektu.",winV:"Kohout drží, město pije!"},
-it:{t1:"Acqua",t2:"per Ostroh!",sub:"Il sindaco Brave, la signora Claude e il vicesindaco Kohoutský salvano la città",
+ end:"Uherský Ostroh má vodu!",endP:"Všechny čtvrti zachráněny. Nasbíráno {s} z {t} hvězd. Brave si leští brýle, Bertl plní demižony a Kohoutský zavírá kohout.",
+ names:["Náměstí","Zámek","Kvačice","Posilovna","Ostrožské Předměstí","Baťův kanál","Zimní stadion","Celé město"],
+ he:["Podle mých výpočtů to teče jinam.","Moment, upravím si brýle…","Tahle trubka pamatuje císaře pána.","Hasák mám, plán mám, jen ta voda nikde.","Než jsem šel do politiky, o tomhle problému mi nikdo neřekl."],
+ she:["Bez paniky, v demižonu ještě něco je.","Oplést demižon je těžší než tohle potrubí.","Sklo vydrží, trubky taky musí.","Kdyby voda netekla, naplníme demižony.","Ještě kousek a mám dolito."],
+ heAb:"Brýle nasazeny. Tyhle trubky už sedí!",sheAb:"Demižon na stůl! Město pije ze zásob a čas stojí.",viAb:"Hlavní kohout naplno! Máme vodu navíc.",
+ vi:["Klid, kohout mám pod palcem.","To chce pevnou ruku a pořádný závit.","Kde je kohout, tam je naděje.","Hlavně ať to neteče do sklepa.","Ještě otočku a je to."],
+ start:["Tak jo, kde to teče?","Rukávy nahoru, jdeme na to!"],
+ low:"Rychle, město žízní!",winS:"Na zdraví! Vodou, samozřejmě.",winH:"Přesně podle projektu.",winV:"Kohout drží, město pije!"},
+it:{t1:"Acqua",t2:"per Ostroh!",sub:"Il sindaco Brave, il vicesindaco Kohoutský e l'assessore Bertl salvano la città",
  heName:"Signor Brave",heDesc:"Sindaco con occhiali e chiave inglese. Vede dove va ogni tubo.",
  viName:"Signor Kohoutský",viDesc:"Vicesindaco. Gira il rubinetto generale e l'acqua torna.",
- sheName:"Signora Claude",sheDesc:"Bionda, hockey e palestra. Il suo tiro ferma perfino il tempo.",
+ sheName:"Signor Bertl",sheDesc:"Assessore e maestro delle damigiane, che riveste lui. Scorta d'acqua sempre pronta.",
  play:"▶ GIOCA",cont:"▶ CONTINUA",
  how:"Tocca un tubo per ruotarlo. Collega l'acquedotto 💧 a tutte le case prima che scada il tempo!",
  foot:"Parodia col sorriso e con rispetto per chi si dà da fare per la città.",
- abHe:"Occhiali",abHeD:"sistema alcuni tubi",abShe:"Tiro",abSheD:"congela il tempo 12 s",abVi:"Rubinetto",abViD:"+20 s d'acqua",
+ abHe:"Occhiali",abHeD:"sistema alcuni tubi",abShe:"Damigiana",abSheD:"ferma il tempo 12 s",abVi:"Rubinetto",abViD:"+20 s d'acqua",
  used:"usato",lvl:"Livello",moves:"mosse",
  win:"L'acqua scorre!",winP:"{p} ha di nuovo l'acqua. Restano {s} s, mosse: {m}.",
  lose:"Città a secco!",loseP:"Tempo scaduto e {p} è senz'acqua. Riprova!",
  next:"Avanti ▶",again:"Riprova ↻",menu:"Menu",
- end:"Uherský Ostroh ha l'acqua!",endP:"Tutti i quartieri salvati. Raccolte {s} stelle su {t}. Brave si pulisce gli occhiali, Claude torna sul ghiaccio e Kohoutský chiude il rubinetto.",
+ end:"Uherský Ostroh ha l'acqua!",endP:"Tutti i quartieri salvati. Raccolte {s} stelle su {t}. Brave si pulisce gli occhiali, Bertl riempie le damigiane e Kohoutský chiude il rubinetto.",
  names:["La piazza","Il castello","Kvačice","La palestra","Ostrožské Předměstí","Il canale Baťa","Il ghiaccio di casa","Tutta la città"],
- he:["Secondo i miei calcoli scorre dall'altra parte.","Un attimo, sistemo gli occhiali…","Questo tubo ricorda l'imperatore.","Ho la chiave, ho il piano, manca l'acqua.","In municipio questo non l'avevano detto."],
- she:["Forza! Siamo in superiorità numerica!","Niente cambi, si continua a girare!","Dopo il turno tutti in palestra!","Un tubo è come una mazza: basta girarlo.","Ancora un tempo ed è fatta!"],
- heAb:"Occhiali su. Questi tubi sono a posto!",sheAb:"Tiro! Il tempo è finito sul ghiaccio!",viAb:"Rubinetto generale al massimo! Acqua in più.",
- vi:["Calma, il rubinetto lo tengo io.","Ci vuole mano ferma e un buon filetto.","Ai miei tempi i tubi tenevano.","Basta che non finisca in cantina.","Ancora un giro ed è fatta."],
- start:["Allora, dove perde?","Riscaldamento fatto, si parte!"],
- low:"Presto, la città ha sete!",winS:"Gol! Cioè… acqua!",winH:"Esattamente come da progetto.",winV:"Il rubinetto tiene, la città beve!"}};
+ he:["Secondo i miei calcoli scorre dall'altra parte.","Un attimo, sistemo gli occhiali…","Questo tubo ricorda l'imperatore.","Ho la chiave, ho il piano, manca l'acqua.","Prima di entrare in politica questo problema non me l'avevano detto."],
+ she:["Niente panico, nella damigiana ce n'è ancora.","Rivestire una damigiana è più difficile di questi tubi.","Il vetro tiene, devono tenere anche i tubi.","Se l'acqua non arriva, riempiamo le damigiane.","Ancora un po' e ho rabboccato."],
+ heAb:"Occhiali su. Questi tubi sono a posto!",sheAb:"Damigiana in tavola! La città beve dalla scorta e il tempo si ferma.",viAb:"Rubinetto generale al massimo! Acqua in più.",
+ vi:["Calma, il rubinetto lo tengo io.","Ci vuole mano ferma e un buon filetto.","Dove c'è un rubinetto c'è speranza.","Basta che non finisca in cantina.","Ancora un giro ed è fatta."],
+ start:["Allora, dove perde?","Maniche su, si parte!"],
+ low:"Presto, la città ha sete!",winS:"Alla salute! Con l'acqua, ovvio.",winH:"Esattamente come da progetto.",winV:"Il rubinetto tiene, la città beve!"}};
 const LEVELS=[
  {c:4,r:4,t:60,e:"⛲"},{c:5,r:5,t:85,e:"🏰"},{c:5,r:6,t:105,e:"🏡"},{c:6,r:6,t:125,e:"🏋️"},
  {c:6,r:7,t:150,e:"🏘️"},{c:7,r:7,t:175,e:"⛵"},{c:7,r:8,t:205,e:"🏒"},{c:8,r:8,t:240,e:"🌆"}];
@@ -386,7 +389,7 @@ $("abHe").onclick=()=>{if(!G||G.state!=="play"||G.heUsed)return;G.heUsed=true;$(
  for(let k=0;k<n&&wrong.length;k++){const t=G.tiles[wrong.splice(rnd(wrong.length),1)[0]];t.m=t.sol;t.lock=true;t.ang=-Math.PI/2;t.flash=1}
  jingle([660,880,990]);say("he",L().heAb);compute();hud();checkWin()};
 $("abShe").onclick=()=>{if(!G||G.state!=="play"||G.sheUsed)return;G.sheUsed=true;$("abShe").disabled=true;
- G.freeze=12;G.puck={x:-.1,y:.2+Math.random()*.6,t:0};beep(180,.25,"sawtooth",.1);setTimeout(()=>beep(900,.3,"triangle",.1),200);
+ G.freeze=12;G.puck={x:-.1,y:.2+Math.random()*.6,t:0};jingle([300,360,430,520]);
  say("she",L().sheAb);hud()};
 
 $("abVi").onclick=()=>{if(!G||G.state!=="play"||G.viUsed)return;G.viUsed=true;$("abVi").disabled=true;
@@ -448,7 +451,7 @@ function draw(dt){
   ctx.strokeStyle="rgba(255,255,255,.7)";ctx.lineWidth=5;ctx.strokeRect(2.5,2.5,c*s-5,r*s-5)}
  if(G.puck){const p=G.puck;p.t+=dt;p.x+=dt*2.2;const px=p.x*c*s,py=p.y*r*s+Math.sin(p.t*9)*s*.15;
   ctx.strokeStyle="rgba(255,255,255,.7)";ctx.lineWidth=s*.08;ctx.beginPath();ctx.moveTo(px-s*1.6,py);ctx.lineTo(px,py);ctx.stroke();
-  ctx.fillStyle="#0b0b0f";ctx.beginPath();ctx.ellipse(px,py,s*.22,s*.12,0,0,7);ctx.fill();if(p.x>1.3)G.puck=null}
+  ctx.fillStyle="#b45309";ctx.fillRect(px-s*.05,py-s*.42,s*.1,s*.1);ctx.fillStyle="#16a34a";ctx.beginPath();ctx.ellipse(px,py-s*.12,s*.17,s*.22,0,0,7);ctx.fill();ctx.fillRect(px-s*.05,py-s*.36,s*.1,s*.14);ctx.fillStyle="#dfb06a";ctx.strokeStyle="#92400e";ctx.lineWidth=s*.02;ctx.beginPath();ctx.rect(px-s*.2,py-s*.08,s*.4,s*.26);ctx.fill();ctx.stroke();if(p.x>1.3)G.puck=null}
 }
 let lastT=0;
 function loop(ts){const dt=Math.min(.05,(ts-lastT)/1000||0);lastT=ts;
